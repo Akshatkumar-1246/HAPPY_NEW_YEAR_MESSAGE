@@ -12,8 +12,44 @@
 #bouquet-transition .flying-petal{position:absolute;bottom:-35px;pointer-events:none;animation:petalLift 2.2s ease-out forwards;}
 @keyframes petalLift{to{transform:translate(var(--drift),-115vh) rotate(650deg) scale(.6);opacity:0}}
 .page{transition:opacity .35s ease,transform .35s ease;}
+/* Private 4-digit welcome lock */
+#love-lock{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at top,#fff 0,#fff0f6 55%,#eee8ff 100%);}
+#love-lock.unlocked{display:none}
+.lock-card{width:min(100%,470px);padding:clamp(25px,6vw,48px);text-align:center;background:#ffffffed;border:1px solid #f0dce9;border-radius:30px;box-shadow:0 22px 70px #a783b533}
+.lock-card .lock-icon{font-size:48px;color:#d98eae}
+.lock-card input{width:min(100%,220px);display:block;margin:20px auto 10px;text-align:center;letter-spacing:12px;font:30px Georgia;color:#624d80;padding:13px;border:1px solid #e8d5e5;border-radius:15px;background:#fffafd;outline:none}
+.lock-card input:focus{border-color:#b79add;box-shadow:0 0 0 3px #eee8ff}
+.lock-hint{display:none;margin:12px auto;padding:13px;border-radius:15px;background:#fff7fb;color:#806b94;font:21px/1.4 'Caveat',cursive}
+.lock-hint.show{display:block}
+.lock-error{min-height:25px;color:#bd648b;font:19px 'Caveat',cursive}
+
+
+.answer-letter{margin:34px auto;text-align:left;max-width:780px}
+.answer-letter h2,.answer-letter>p{text-align:center}
+.question-label{display:block;font-family:'Caveat',cursive;font-size:27px;color:#725b98;margin:25px 0 10px}
+.answer-letter textarea{width:100%;min-height:86px;resize:vertical;border:1px solid #e8d5e5;border-radius:16px;padding:14px 16px;background:#fffafd;color:#51415f;font:20px 'Caveat',cursive;outline:none}
+.answer-letter textarea:focus{border-color:#b79add;box-shadow:0 0 0 3px #eee8ff}
+.choice-list{display:grid;gap:10px}
+.choice-list label{display:flex;align-items:center;gap:10px;background:#fffafd;border:1px solid #f0dce9;border-radius:14px;padding:12px;font:20px 'Caveat',cursive;color:#786d83}
+.choice-list input{accent-color:#a17ac7;width:17px;height:17px}
+#sendStatus{font-family:'Caveat',cursive;font-size:24px;text-align:center;margin-top:12px}
 
 </style></head><body>
+<div id="love-lock">
+  <div class="lock-card">
+    <div class="lock-icon">🔐💗</div>
+    <div class="eyebrow">A little secret before you enter</div>
+    <h1 style="font-size:clamp(36px,7vw,52px)">Only for Sneha</h1>
+    <p class="lead">Some memories deserve a little lock, don't they? Enter our special 4-digit number. ❤️</p>
+    <input id="lockCode" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" autocomplete="off" aria-label="Four digit passcode" placeholder="••••">
+    <button class="btn" id="unlockBtn" type="button">Unlock our little world ♡</button>
+    <div class="lock-error" id="lockError" role="status" aria-live="polite"></div>
+    <button class="btn violet" id="hintOneBtn" type="button">Need a hint? 🌷</button>
+    <div class="lock-hint" id="hintOne">Do yaadein ek hi din se judi hain…<br>Jis pal waqt thoda tham sa gaya,<br>aur ek nayi si feeling ne chupke se<br>hum dono ke beech apni jagah bana li. 💗</div>
+    <button class="btn violet" id="hintTwoBtn" type="button" style="display:none">One more hint 🙈</button>
+    <div class="lock-hint" id="hintTwo">It's our first kiss day, babe. 💋</div>
+  </div>
+</div>
 <!-- Bouquet transition overlay: the bouquet and petals fly off-screen between sections. -->
 <div id="bouquet-transition" aria-hidden="true"><div class="bouquet-art">💐</div></div>
 <header class="top"><div class="brand">SNEHA <span>♡</span> AKSHAT</div><nav class="nav"><button class="active" data-go="0">Welcome</button><button data-go="1">A note for you</button><button data-go="2">Memories</button><button data-go="3">My feelings</button><button data-go="4">Promises</button><button data-go="5">curiousity</button><button data-go="6">last note</button></nav></header><div class="progress"><span id="bar"></span></div><main>
@@ -22,10 +58,73 @@
 <section class="page" data-page="2"><div class="wrap"><div class="center"><div class="eyebrow">OUR MEMORIES<div class="photo-grid" id="gallery"></div><div class="card center"><p>Har photo ke peeche ek alag story hai. Kuch mein hum cute lag rahe honge, kuch mein weird, aur kuch mein toh bas main tumhe dekh raha hounga. But honestly, meri favourite photos woh hain jisme tum khush ho.</p></div><div class="center"><button class="btn violet" onclick="go(3)">Next→</button></div></div></section>
 <section class="page" data-page="3"><div class="wrap"><div class="center"><div class="eyebrow"> Hey Sneha...</div></h2></div><div class="card"><p>Ye 1 month aur 20 days mere liye genuinely life ke best moments mein rahe hain. Itni saari chhoti-chhoti cheezein random conversations, hugs, kisses, silly moments, mera tumhe roast karna aur tumhe annoy karna its something im missing very much....</p><p>And honestly, this vacation has made me realise just how much you have become a part of my everyday life. Not seeing you, not hugging you and not having you around is unbearable. I miss you in the smallest things, in the most random moments and sometimes even when I'm seeing any romantic scene on tv. I just randomly wish you were here. I wish I could pull you closer, hold you really, really tight until you could almost feel my heartbeat and ribcage and tell you how much I love you..</p></div><div class="timeline"></div><div class="center"><button class="btn violet" onclick="go(4)">Ab thodi serious baat… →</button></div></div></section>
 <section class="page" data-page="4"><div class="wrap"><div class="center"><div class="eyebrow">i want to promise something</div><h2>I want to be a person you love and trust</h2></div><div class="card"><p>I want to work on all the mistakes I've made, all the things that might have hurt you and all the little things I could have handled better. I don't want to just say sorry and repeat the same things. I genuinely want to become a better partner for you. I want to understand you better, listen to you more, be more thoughtful and make sure that my actions make you feel as loved as my words do.</p></div><div class="promise"><b>01 · Better version of me</b><br>I promise i will work on my physique so that you will always feel safe and protected and <br> so you dont have to feel my ribcage while hugging😂.</div><div class="promise"><b>02 · i wil improve my behaviour</b><br>i can remember you are upset and hurt when i talked rudely with you and im very very sorry for that and i promise i will try my best to not repeat that mistake again.</div><div class="card"><p>I don't promise that I'll become perfect overnight, but I promise that I'll keep trying, keep learning and keep choosing you every single day and try to be the man you love and trust.</p></div><div class="center"><button class="btn violet" onclick="go(5)">i'm curious to know →</button></div></div></section>
-<section class="page" data-page="5"><div class="wrap center"><div class="eyebrow"></div><h2>Ab honestly answer dena…</h2><div class="quiz"><div class="heart">🥺</div><h3>jab mujhse chutti ke baad miloge toh sabse pehle kya krogi?</h3><div class="answers"><button class="btn" onclick="reply(0)">Tight hug, obviously </button><button class="btn violet" onclick="reply(1)">Pehle kiss, baaki baad mein </button><button class="btn" onclick="reply(2)">Daantungi… phir hug 😂</button><button class="btn violet" onclick="reply(3)">All of the above. ❤️</button></div><div class="response" id="reply"></div></div><div class="quiz"><h3>Humari next date pe kya karein?</h3><div class="answers"><button class="btn light" onclick="dateReply('sunset point kaisa rehega?')">Long drive</button><button class="btn light" onclick="dateReply('Resturant dhundh dena please ')">Food date</button><button class="btn light" onclick="dateReply('Movie date, pr tumhe toh movies utni pasand nhi hai n?')">Movie date</button><button class="btn light" onclick="dateReply('maine bola tha ki agar koi paisa bhi dega tab bhi nhi jaunga pr for you i can go anywhere. 💗')">Night Out</button></div><div class="response" id="dateReply"></div></div><p>IM DYING TO SEE YOU LOVE.</p><button class="btn violet" onclick="go(6)">Last page →</button></div></section>
+<section class="page" data-page="5"><div class="wrap center"><div class="eyebrow"></div><h2>Ab honestly answer dena…</h2><div class="quiz"><div class="heart">🥺</div><h3>jab mujhse chutti ke baad miloge toh sabse pehle kya krogi?</h3><div class="answers"><button class="btn" onclick="reply(0)">Tight hug, obviously </button><button class="btn violet" onclick="reply(1)">Pehle kiss, baaki baad mein </button><button class="btn" onclick="reply(2)">Daantungi… phir hug 😂</button><button class="btn violet" onclick="reply(3)">All of the above. ❤️</button></div><div class="response" id="reply"></div></div><div class="quiz"><h3>Humari next date pe kya karein?</h3><div class="answers"><button class="btn light" onclick="dateReply('sunset point kaisa rehega?')">Long drive</button><button class="btn light" onclick="dateReply('Resturant dhundh dena please ')">Food date</button><button class="btn light" onclick="dateReply('Movie date, pr tumhe toh movies utni pasand nhi hai n?')">Movie date</button><button class="btn light" onclick="dateReply('maine bola tha ki agar koi paisa bhi dega tab bhi nhi jaunga pr for you i can go anywhere. 💗')">Night Out</button></div><div class="response" id="dateReply"></div></div>
+<div class="quiz answer-letter">
+  <div class="heart">💌</div>
+  <h2>A few things I really want to know...</h2>
+  <p>Ab thoda dil se answer dena, okay? No right or wrong answers. I just want to know what's going on in that pretty little head of yours. ❤️</p>
+  <form id="snehaAnswers">
+    <label class="question-label" for="feelings">1. Mere saath rehkar tum kaisa feel karti ho?</label>
+    <textarea id="feelings" name="How do you feel with Akshat?" placeholder="Jo bhi dil mein hai, honestly likhna..." required></textarea>
+
+    <label class="question-label" for="thinkMe">2. Tum mere baare mein sabse pehle kya sochti ho? Aur meri kaunsi baat tumhe sabse zyada pasand hai?</label>
+    <textarea id="thinkMe" name="What do you think about Akshat?" placeholder="I'm listening... 👀" required></textarea>
+
+    <label class="question-label" for="favouriteMemory">3. Humari ab tak ki favourite memory kaunsi hai? Why?</label>
+    <textarea id="favouriteMemory" name="Favourite memory together" placeholder="Koi bhi chhota sa moment..." required></textarea>
+
+    <label class="question-label" for="improve">4. Koi aisi cheez jo tum chahti ho ki main better karun ya samjhun?</label>
+    <textarea id="improve" name="What should Akshat improve?" placeholder="You can tell me anything. I'll listen without getting defensive." required></textarea>
+
+    <label class="question-label" for="future">5. Agar hum apne future ka ek perfect day plan karein, toh woh kaisa hoga?</label>
+    <textarea id="future" name="Our perfect future day" placeholder="Describe our day together..." required></textarea>
+
+    <label class="question-label">6. Kya tum promise karogi ki hum difficult days mein bhi ek dusre ka haath pakad kar, baat karke, saath rehne ki poori koshish karenge?</label>
+    <div class="answers choice-list">
+      <label><input type="radio" name="Promise through difficult days" value="Yes, I promise. ❤️" required> Yes, I promise. ❤️</label>
+      <label><input type="radio" name="Promise through difficult days" value="I promise to keep trying, always."> I promise to keep trying, always.</label>
+      <label><input type="radio" name="Promise through difficult days" value="Let's keep choosing each other, one day at a time."> Let's keep choosing each other, one day at a time.</label>
+    </div>
+
+    <label class="question-label" for="oneThing">7. Ek baat jo tum mujhse kehna chahti ho, but shayad kabhi keh nahi paayi?</label>
+    <textarea id="oneThing" name="Something you wanted to tell Akshat" placeholder="This is your space, love..."></textarea>
+
+    <label class="question-label" for="anything">8. Kuch aur? Anything at all, even random bakwaas.</label>
+    <textarea id="anything" name="Anything else" placeholder="I want to hear it all."></textarea>
+
+    <button class="btn violet" type="submit" id="sendAnswers">Send ❤️</button>
+    <div class="response" id="sendStatus" role="status" aria-live="polite"></div>
+    <p class="tiny">Answer with heart and take your time. 💗</p>
+  </form>
+</div>
+
+<p>IM DYING TO SEE YOU LOVE.</p><button class="btn violet" onclick="go(6)">Last page →</button></div></section>
 <section class="page" data-page="6"><div class="wrap center"><div class="eyebrow">The last page · But not the last chapter</div><div class="heart">♡</div><h1>My favourite person,<br>my Sneha.</h1><div class="end-note"><p>Thank you for being there when im feeling low, lost and alone. Tum mere paas baithi, mujhe hug kiya aur feel karwaya ki main akela nahi hoon. Shayad tumhare liye woh chhoti si baat ho, but mere liye it meant SO MUCH.</p><p>Thank you meri inner child ko wapas laane ke liye. Tumhare saath main phir se chhoti-chhoti cheezon pe khush hota hoon, stupid jokes pe hasta hoon aur normal days ko special feel karta hoon. I had missed that version of me for a very very long time.thanks for everything and every moment </p><div class="quote">“I just want to spend my entire life with you and creating lots and lots of memories with and only with you ”</div><p>Life mein beautiful days bhi aayenge, difficult days bhi, arguments bhi, silly fights bhi, adventures bhi. and only thing i wish ki hum dono ek dusre ka haath pakad ke sab saath me experience karein and galti chahe jiski bhi ho hum sorry bolkar solve krlenge and kabhi bhi apni ego ko apne bich ki duri nhi banne denge .</p><p>More random dates, more long hugs, more kisses, more late-night talks, more stupid jokes, more train journeys, more pictures and more memories. Aur haan, tumhe annoy karna toh continue rahega fs. 😌</p></div><h2>HAPPY NEW YEAR, MY LOVE! 🎀</h2><p>I love you so, so, so, so much. Words se zyada, explain karne se zyada. Tum meri favourite freind, meri comfort place, meri princess, meri baby aur meri forever favourite person ho.</p><div class="quote">I LOVE YOU, SNEHA. TODAY, TOMORROW, THIS ENTIRE YEAR AND EVERY YEAR AFTER THAT. ❤️</div><p>Forever yours,<br><b>Akshat</b> 🫶</p><button class="btn" onclick="go(0)">BYE </button><div class="footer">i made thsi with lots of love and i hope you will like it </div></div></section>
 </main>
 <script>
+// Four-digit passcode gate: 14 November (1411).
+const lockScreen=document.getElementById('love-lock');
+const lockInput=document.getElementById('lockCode');
+const lockError=document.getElementById('lockError');
+function tryUnlock(){
+  if(lockInput.value==='1411'){
+    lockScreen.classList.add('unlocked');
+    lockError.textContent='';
+    document.body.style.overflow='';
+  }else{
+    lockError.textContent='Not quite, love. Try again. 💗';
+    lockInput.value='';
+    lockInput.focus();
+  }
+}
+document.body.style.overflow='hidden';
+document.getElementById('unlockBtn').addEventListener('click',tryUnlock);
+lockInput.addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock()});
+document.getElementById('hintOneBtn').addEventListener('click',()=>{
+  document.getElementById('hintOne').classList.add('show');
+  document.getElementById('hintTwoBtn').style.display='inline-block';
+});
+document.getElementById('hintTwoBtn').addEventListener('click',()=>document.getElementById('hintTwo').classList.add('show'));
 const captions=["That smile I can never get bored of","Our favourite little moment","Train journey madness","A day I want to relive","My pretty girl","Us being us","A memory worth keeping","One of my happiest days","A little chaos, a lot of love","Your smile = my weakness","A moment frozen in time","My favourite view","More memories, please","Just look at us 🥹","And many more to come…"];
 const gallery=document.getElementById('gallery');
 const photoFiles = [
@@ -104,4 +203,38 @@ function go(n){
 nav.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
 function reply(n){document.getElementById('reply').textContent=["i missing it so so much ","okay okay pr bus stand pr kafi public hogi","kyu bhala ,ab maine kya kiya?","mujhe lga hi tha I'm all yours babe,I LOVE YOU ❤️"][n]}
 function dateReply(s){document.getElementById('dateReply').textContent=s}
+
+const answerForm=document.getElementById('snehaAnswers');
+if(answerForm){
+  answerForm.addEventListener('submit',async function(event){
+    event.preventDefault();
+    const button=document.getElementById('sendAnswers');
+    const status=document.getElementById('sendStatus');
+    button.disabled=true;
+    button.textContent='Sending your answers... 💗';
+    status.textContent='';
+    const formData=new FormData(answerForm);
+    formData.append('_subject','Sneha answered your love questions 💗');
+    formData.append('_template','table');
+    try{
+      const response=await fetch('https://formsubmit.co/ajax/kumarakshat1246@gmail.com',{
+        method:'POST',
+        headers:{'Accept':'application/json'},
+        body:formData
+      });
+      if(!response.ok) throw new Error('Submission failed');
+      const result=await response.json();
+      if(result.success){
+        status.textContent='Your answers have been sent to Akshat! ❤️ Thank you for sharing, love.';
+        answerForm.reset();
+        button.textContent='Sent with love ❤️';
+      }else throw new Error('Submission failed');
+    }catch(error){
+      status.textContent='Oops! Answers could not be sent right now. Please check your internet and try again, or tell Akshat.';
+      button.disabled=false;
+      button.textContent='Send ❤️';
+    }
+  });
+}
+
 </script></body></html>
