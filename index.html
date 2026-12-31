@@ -92,6 +92,15 @@
 @media(max-width:480px){.memory-slide{padding:9px}.memory-slide img{height:62vh;max-height:430px}.memory-controls button{padding:10px 13px}}
 
 </style></head><body>
+<!-- Background music: place background.mp3 inside the music folder -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="music/background.mp3" type="audio/mp4">
+  Your browser does not support the audio element.
+</audio>
+<button id="musicToggle" class="btn" type="button" aria-label="Pause background music"
+  style="display:none;position:fixed;bottom:20px;right:15px;z-index:10000;border-radius:50%;width:52px;height:52px;padding:0;font-size:20px;">
+  🔊
+</button>
 <div id="love-lock">
   <div class="lock-card">
     <div class="lock-icon">🔐💗</div>
@@ -186,11 +195,27 @@
 const lockScreen=document.getElementById('love-lock');
 const lockInput=document.getElementById('lockCode');
 const lockError=document.getElementById('lockError');
-function tryUnlock(){
+async function tryUnlock(){
   if(lockInput.value==='1411'){
     lockScreen.classList.add('unlocked');
     lockError.textContent='';
     document.body.style.overflow='';
+
+    // Start music directly from the Unlock click (browser-friendly user interaction).
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    musicToggle.style.display = 'block';
+    bgMusic.volume = 0.5;
+
+    try{
+      await bgMusic.play();
+      musicToggle.textContent = '🔊';
+      musicToggle.setAttribute('aria-label','Pause background music');
+    }catch(error){
+      // If playback is blocked or the file cannot load, the visitor can try the button.
+      musicToggle.textContent = '🎵';
+      musicToggle.setAttribute('aria-label','Play background music');
+    }
   }else{
     lockError.textContent='Not quite, love. Try again. 💗';
     lockInput.value='';
@@ -205,6 +230,26 @@ document.getElementById('hintOneBtn').addEventListener('click',()=>{
   document.getElementById('hintTwoBtn').style.display='inline-block';
 });
 document.getElementById('hintTwoBtn').addEventListener('click',()=>document.getElementById('hintTwo').classList.add('show'));
+
+// Floating background music play/pause control.
+const bgMusic = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+musicToggle.addEventListener('click', async ()=>{
+  if(bgMusic.paused){
+    try{
+      await bgMusic.play();
+      musicToggle.textContent = '🔊';
+      musicToggle.setAttribute('aria-label','Pause background music');
+    }catch(error){
+      musicToggle.textContent = '🎵';
+      musicToggle.setAttribute('aria-label','Play background music');
+    }
+  }else{
+    bgMusic.pause();
+    musicToggle.textContent = '🎵';
+    musicToggle.setAttribute('aria-label','Play background music');
+  }
+});
 const captions = [
   "OUR FIRST DATE ❤️",
   "Our favourite little moment",
